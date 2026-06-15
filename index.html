@@ -397,10 +397,18 @@
                 (ev.note ? '<div class="note">' + esc(ev.note) + '</div>' : '') +
                 '<div class="event-meta">' + meta + '</div>' +
               '</div>' +
-              (ev.registerUrl ?
-                '<div class="event-cta"><a class="btn btn-primary" href="' + esc(ev.registerUrl) + '" target="_blank" rel="noopener">Register' +
+              (function () {
+                // Prefer the workshop's own detail page (event.html?id=...).
+                // Fall back to the raw form link if no id is set.
+                var href = ev.id ? 'event.html?id=' + encodeURIComponent(ev.id)
+                         : (ev.registerUrl || '');
+                if (!href) return '';
+                var newTab = ev.id ? '' : ' target="_blank" rel="noopener"';
+                return '<div class="event-cta"><a class="btn btn-primary" href="' + esc(href) + '"' + newTab + '>' +
+                  (ev.id ? 'View &amp; register' : 'Register') +
                   '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-                '</a></div>' : '') +
+                '</a></div>';
+              })() +
             '</div>';
         }).join('');
 

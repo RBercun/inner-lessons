@@ -30,7 +30,9 @@ window.INNER_LESSONS = {
      not matter — the page sorts by date for you.
 
      Each workshop:
-       title:       Name shown on the card.
+       id:          Short label used in the page link, lowercase-with-dashes.
+                    Must be unique. e.g. "inner-child-sep-2026"
+       title:       Name shown on the card and detail page.
        date:        "YYYY-MM-DD"  (the day of the workshop, in local time).
        startTime:   e.g. "9:00am"          (optional)
        endTime:     e.g. "12:00pm"         (optional)
@@ -38,10 +40,17 @@ window.INNER_LESSONS = {
        registerUrl: Google Form link for THAT workshop's registration.
        note:        Small line under the title, e.g. "Limited to 12 spots"
                     (optional).
+       description: One or two warm sentences shown on the event's own page
+                    (optional — falls back to a default if omitted).
+
+     Each workshop gets its own page automatically at:
+         event.html?id=THE_ID_YOU_CHOSE
+     The home page links to it for you — you don't create any new files.
 
      EXAMPLE — copy this block, uncomment it, and fill it in:
 
        {
+         id:          "inner-child-sep-2026",
          title:       "Healing Your Inner Child",
          date:        "2026-09-12",
          startTime:   "9:00am",
@@ -49,6 +58,8 @@ window.INNER_LESSONS = {
          location:    "Online (Zoom)",
          registerUrl: "https://docs.google.com/forms/d/e/REPLACE_ME/viewform",
          note:        "A gentle morning workshop",
+         description: "A safe, guided space to reconnect with the part of you "
+                    + "that needs care. Come as you are — nothing to prepare.",
        },
      -------------------------------------------------------------------------- */
   events: [
