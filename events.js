@@ -22,7 +22,7 @@ window.INNER_LESSONS = {
      option even when workshops ARE scheduled. Paste the Google Form link here.
      -------------------------------------------------------------------------- */
   waitlistFormUrl:
-    "https://docs.google.com/forms/d/e/1FAIpQLSfODvUPkmNOCkRuJgDh_IQmsu_xBnwjwzIKN5OBLH2njQsvA/viewform",
+    "https://docs.google.com/forms/d/e/1FAIpQLSfCODvUPkmNOCkRuJgDh_IQmsu_xBnwjwzIKN5OBLH2njQsvA/viewform",
 
   /* --------------------------------------------------------------------------
      UPCOMING WORKSHOPS
